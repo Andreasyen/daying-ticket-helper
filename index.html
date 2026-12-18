@@ -530,8 +530,23 @@ var COUNT_LABEL = {
   3: "第3次以上"
 };
 var HOMOPHONES = [
+  // 毒駕拒測同音誤辨（語音常聽錯）：獨假劇冊、毒假劇測、獨駕拒測等整組先對照，
+  // 毒品初篩拒測／初篩拒測也判定毒駕拒測（初篩是毒品檢測，酒駕沒有初篩說法）。
+  [/初塞|初曬|出篩|處篩/g, "初篩"],
+  [/[毒獨讀賭][駕假架][拒劇具巨距][測冊策側廁]/g, "毒駕拒測"],
+  [/(?:[毒獨讀賭]品)?初篩(?:拒測|拒絕|拒驗|不配合|不接受|不願意|不願|不肯|不驗|不做)/g, "毒駕拒測"],
+  [/(?:拒絕|拒驗|不配合|不接受|不願意|不願|不肯|不驗|不做)(?:接受|配合|做|驗)?(?:[毒獨讀賭]品)?初篩/g, "毒駕拒測"],
+  [/[毒獨讀賭]假(?=拒|劇|不配合|不接受)/g, "毒駕"],
+  // 「獨假」單獨出現也理解成毒駕（語音把毒駕聽成獨假；獨假劇冊已在上方先對照成毒駕拒測）。
+  [/獨假/g, "毒駕"],
+  [/劇冊|劇測|劇策/g, "拒測"],
+  [/毒品駕駛|毒品駕車|吸毒駕駛|吸毒駕車|獨品駕駛|讀品駕駛|賭品駕駛|吸獨駕駛|吸讀駕駛/g, "毒駕"],
+  [/藥品駕駛|藥品駕車|藥駕駛/g, "藥駕"],
+  [/酒精駕駛|酒精駕車|喝酒駕駛|喝酒駕車|酒後駕駛|酒後駕車|酒後開車/g, "酒駕"],
+  [/獨品|讀品|賭品/g, "毒品"],
+  [/吸獨|吸讀/g, "吸毒"],
   [/久駕|酒架|九駕|酒駕駛/g, "酒駕"],
-  [/獨駕|讀駕|毒架|賭駕/g, "毒駕"],
+  [/獨駕|讀駕|毒架|賭駕|毒駕駛/g, "毒駕"],
   [/要駕|藥架/g, "藥駕"],
   [/無罩|吳照|無照駕駛/g, "無照"],
   [/拍照異常|車牌一場|牌照一場/g, "車牌異常"],
@@ -544,15 +559,20 @@ var HOMOPHONES = [
   [/第三十五條|三十五條/g, "第35條"],
   [/調扣|吊扣期間/g, "吊扣"],
   [/調銷|吊消|掉銷|吊銷期間駕駛/g, "吊銷"],
-  [/拒策|拒側|巨測/g, "拒測"],
-  [/巨絕|拒決/g, "拒絕"],
+  [/拒策|拒側|巨測|具測|距測|拒冊|拒廁|句測/g, "拒測"],
+  [/巨絕|拒決|具絕|距絕/g, "拒絕"],
   [/不催|不炊/g, "不吹"],
-  [/快塞|快曬/g, "快篩"],
+  [/炊氣|吹器/g, "吹氣"],
+  [/快塞|快曬|筷篩|塊篩/g, "快篩"],
+  [/脫液|唾夜|吐液/g, "唾液"],
+  [/驗鳥/g, "驗尿"],
+  [/採鳥/g, "採尿"],
   [/陽姓|楊性/g, "陽性"],
   [/車架不同人|車假不同人|車駕不同仁/g, "車駕不同人"],
   [/車架同人|車假同人|車駕同仁/g, "車駕同人"],
   [/假拍照|假牌照/g, "假牌"],
-  [/酒側|酒策/g, "酒測"],
+  [/酒側|酒策|久測|九測/g, "酒測"],
+  [/久精|酒晶/g, "酒精"],
   [/毒品快篩陽性|唾液快篩陽性/g, "快篩陽性"],
   [/偽照|僞造/g, "偽造"],
   [/假他人的牌|假他人車牌/g, "假他車牌"],
@@ -648,8 +668,8 @@ function findCountMentions(text) {
   return mentions.sort((a, b) => a.start - b.start);
 }
 var FACT_KEYWORDS = {
-  alcohol: ["酒駕", "拒絕酒測", "拒酒測", "酒測", "不吹", "拒測"],
-  drug: ["毒駕", "藥駕", "快篩陽性", "拒絕毒品", "拒絕快篩", "拒毒", "毒品", "拒測"],
+  alcohol: ["酒駕", "拒絕酒測", "拒酒測", "拒絕酒精", "不配合酒測", "酒測", "酒精", "不吹", "拒吹"],
+  drug: ["毒駕", "藥駕", "快篩陽性", "初篩陽性", "拒絕毒品", "拒絕快篩", "拒絕初篩", "不配合毒品", "不驗尿", "拒絕驗尿", "驗尿", "唾液", "快篩", "初篩", "拒毒", "吸毒", "毒品"],
   noLicense: ["無照", "逕註", "駕照註銷", "駕照吊銷", "註銷期間", "吊銷仍駕駛", "吊銷還開", "吊銷期間", "吊銷", "吊扣期間", "吊扣還開", "吊扣"],
   ownerLend: ["借予", "借給", "車主借", "供車", "提供車輛", "借車給", "允許無照"],
   plate: ["偽造", "變造", "假牌", "車牌", "AB車", "牌照", "無掛牌", "拼裝車"]
@@ -826,7 +846,7 @@ function buildScenario(rawText, overrides = {}) {
   // 不另設毒酒駕註銷（逕註）選項；語音／文字說逕註歸吊銷，並提示確認。
   // 吊銷／吊扣不代表一定是酒駕／藥駕，不連動加開第21條第3項213；
   // 子項目勾選確認是第35條毒酒駕吊扣／吊銷期間，才加開213。
-  let text = normalized.replace(/(拒絕酒測|拒酒測|拒絕毒品快篩|拒絕毒品|拒絕快篩|拒測)註銷/g, "$1").replace(/酒駕逕註|藥駕逕註|毒駕逕註|酒逕註|藥逕註|毒逕註|酒駕註銷|藥駕註銷|毒駕註銷/g, "逕註").replace(/(?:依)?第?35條(?:第[1-5一二三四五]項(?:至第?[1-5一二三四五]項)?)?(?:規定)?(吊銷|吊扣)(?:期間)?/g, "第35條$1期間").replace(/(?:酒毒駕|毒酒駕|酒駕藥駕|藥駕酒駕|酒駕|藥駕|毒駕|拒絕酒測|拒酒測|拒絕毒品檢測|拒絕毒品|拒絕快篩|拒測)(吊銷|吊扣)(?:期間)?/g, "第35條$1期間");
+  let text = normalized.replace(/(拒絕酒測|拒酒測|拒絕酒精檢測|不配合酒測|拒絕毒品快篩|拒絕毒品檢測|拒絕毒品|不配合毒品檢測|拒絕快篩|拒絕唾液|拒絕驗尿|不驗尿|毒駕拒測|藥駕拒測|酒駕拒測|拒測)註銷/g, "$1").replace(/酒駕逕註|藥駕逕註|毒駕逕註|酒逕註|藥逕註|毒逕註|酒駕註銷|藥駕註銷|毒駕註銷/g, "逕註").replace(/(?:依)?第?35條(?:第[1-5一二三四五]項(?:至第?[1-5一二三四五]項)?)?(?:規定)?(吊銷|吊扣)(?:期間)?/g, "第35條$1期間").replace(/(?:酒毒駕|毒酒駕|酒駕藥駕|藥駕酒駕|毒駕拒測|藥駕拒測|酒駕拒測|拒絕毒品檢測|不配合毒品檢測|拒絕毒品|拒絕快篩|拒絕唾液|拒絕驗尿|不驗尿|拒絕酒精檢測|不配合酒測|拒絕酒測|拒酒測|酒駕|藥駕|毒駕|拒測)(吊銷|吊扣)(?:期間)?/g, "第35條$1期間");
   const licenseText = text.replace(/使用吊銷之牌照|吊銷之牌照|牌照被吊銷|牌照吊銷|吊銷牌照|號牌吊銷|吊銷號牌|牌照被吊扣|牌照吊扣|吊扣牌照|號牌吊扣|吊扣號牌|使用註銷之牌照|註銷之牌照|牌照被註銷|牌照註銷|註銷牌照|原車體已註銷|原車體註銷|車體已註銷|車體註銷|車輛註銷仍行駛|使用註銷車輛仍行駛|註銷車輛仍行駛|車輛註銷|註銷車輛|車籍註銷|車籍吊扣|車體吊扣|車輛吊扣|車籍吊銷|車體吊銷/g, "車牌異常");
   const jingzhuMatch = licenseText.match(/逕註|逕行註銷|註銷期間|註銷後還開|註銷還開|註銷仍駕駛|駕照註銷|註銷駕照|繼續行駛/);
   const jingzhuMentioned = jingzhuMatch !== null;
@@ -846,12 +866,66 @@ function buildScenario(rawText, overrides = {}) {
   const has = (...words) => words.some((w) => text.includes(w));
   const concMatches = [...text.matchAll(/(?:^|[^0-9])([0-9]\.\d{1,3})/g)];
   const concentration = concMatches.length ? Number.parseFloat(concMatches[concMatches.length - 1][1]) : null;
-  const refuseGeneric = has("拒測", "拒絕測試", "拒絕檢測", "拒絕稽查", "不驗", "拒驗", "不配合檢測", "不配合稽查");
-  let refuseAlcohol = has("拒絕酒測", "拒酒測", "酒駕拒測", "拒測酒駕", "不吹", "拒絕吹氣", "不配合酒測", "拒絕酒精", "拒絕吐氣") || refuseGeneric && has("酒") && !has("毒", "藥");
-  let refuseDrug = has("拒絕毒品", "拒絕唾液", "拒絕快篩", "拒絕毒測", "拒絕藥測", "毒駕拒測", "藥駕拒測", "不配合毒品", "不配合快篩", "不配合唾液", "拒絕採尿", "拒絕尿液") || refuseGeneric && has("毒", "藥");
+  // 拒測放寬判定（語音說法很多，不只認固定詞組）：毒／藥／快篩／初篩／唾液／驗尿等
+  // 毒品檢測線索，與拒絕／不配合／不接受／不驗等拒絕詞，任意順序、相隔幾個字
+  // 都配對判定毒駕拒測（毒品駕駛拒測、吸毒駕駛拒絕檢測、拒絕毒品快篩、
+  // 毒品初篩拒測、初篩拒測、不驗尿、不配合毒品檢測、毒駕不配合…；
+  // 同音誤辨獨假劇冊、毒假劇測、獨駕拒測、獨品初篩拒測在 HOMOPHONES 先對照）；酒駕拒測同理（拒絕酒精檢測、
+  // 不配合酒測、拒絕吹氣、不吹、酒駕不配合…）。拒絕詞後面接停車／下車／
+  // 盤查／筆錄等非檢測事項不算拒測，避免「毒駕拒絕停車」誤判。
+  // 同一句同時有酒、毒線索時，以拒絕詞後面接的檢測項目為準
+  //（毒駕，拒絕酒測＝酒駕拒測＋毒駕；酒駕，拒絕毒品檢測＝毒駕拒測＋酒駕），
+  // 毒酒駕連著說再拒測（毒酒駕拒測）才兩邊都算拒測。
+  const cueSpans = (re) => [...text.matchAll(re)].map((m) => ({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, word: m[0] }));
+  const refuseCues = cueSpans(/拒測|拒絕配合|拒絕接受|拒不配合|拒絕|拒驗|拒做|拒受|拒不|不配合|不接受|不願意|不願|不肯|不想配合|不想驗|不想測|不想做|不要驗|不要測|不要做|不驗|不測|不做|不吹氣|不吹|拒吹/g)
+    .filter((c) => !/^(停車|下車|盤查|筆錄|出示|熄火|檢查證件|配合停車|配合盤查)/.test(text.slice(c.end, c.end + 4)));
+  const drugCues = cueSpans(/毒駕|藥駕|毒品|藥品檢測|吸毒|快篩|初篩|唾液|驗尿|採尿|尿液|毒測|藥測|安非他命|愷他命|海洛因|依托咪酯|喪屍菸彈|毒/g);
+  const alcoholCues = cueSpans(/酒駕|酒測|酒精|喝酒|酒味|吹氣|吐氣|酒/g);
+  const nearestCue = (cues, cue) => cues.reduce((best, c) => {
+    const dist = spanDistance(cue, c);
+    return best === null || dist < best.dist ? { cue: c, dist } : best;
+  }, null);
+  let refuseAlcohol = false;
+  let refuseDrug = false;
+  for (const cue of refuseCues) {
+    if (cue.word === "不吹" || cue.word === "不吹氣" || cue.word === "拒吹") {
+      refuseAlcohol = true;
+      continue;
+    }
+    const drugNear = nearestCue(drugCues, cue);
+    const alcoholNear = nearestCue(alcoholCues, cue);
+    const drugHit = drugNear !== null && drugNear.dist <= 10;
+    const alcoholHit = alcoholNear !== null && alcoholNear.dist <= 10;
+    if (drugHit && alcoholHit) {
+      const after = text.slice(cue.end, cue.end + 8);
+      if (/^(接受|配合|做|驗|測)?(酒測|酒精|吹氣|吐氣)/.test(after)) {
+        refuseAlcohol = true;
+      } else if (/^(接受|配合|做|驗|測)?(毒品|藥品|快篩|初篩|唾液|驗尿|採尿|尿液|毒測|藥測)/.test(after)) {
+        refuseDrug = true;
+      } else if (drugNear.dist === 0 && alcoholNear.dist === 0) {
+        refuseDrug = true;
+        refuseAlcohol = true;
+      } else if (drugNear.cue.end <= cue.start && alcoholNear.cue.end <= cue.start
+        && Math.abs(drugNear.cue.start - alcoholNear.cue.start) <= 2
+        && Math.min(drugNear.dist, alcoholNear.dist) === 0) {
+        // 毒酒駕／酒駕毒駕連著說再拒測：兩邊都算拒測
+        refuseDrug = true;
+        refuseAlcohol = true;
+      } else if (drugNear.dist <= alcoholNear.dist) {
+        refuseDrug = true;
+      } else {
+        refuseAlcohol = true;
+      }
+    } else if (drugHit) {
+      refuseDrug = true;
+    } else if (alcoholHit) {
+      refuseAlcohol = true;
+    }
+  }
+  const refuseGeneric = has("拒測", "拒絕測試", "拒絕檢測", "拒絕接受檢測", "不接受檢測", "拒絕稽查", "不驗", "拒驗", "不配合檢測", "不配合稽查");
   let refuseUnknown = refuseGeneric && !refuseAlcohol && !refuseDrug;
   let alcohol = refuseAlcohol || has("酒駕", "酒測超標", "酒精濃度", "吐氣酒精", "喝酒開車", "喝酒騎車", "酒味", "酒測值") || concentration !== null && has("酒測", "吐氣", "酒精") || refuseUnknown;
-  let drug = refuseDrug || has("毒駕", "藥駕", "快篩陽性", "唾液", "毒品快篩", "吸毒開車", "吸毒騎車", "安非他命", "愷他命", "海洛因", "依托咪酯", "喪屍菸彈", "毒品陽性", "吸食毒品");
+  let drug = refuseDrug || has("毒駕", "藥駕", "快篩陽性", "初篩陽性", "唾液", "毒品快篩", "毒品初篩", "吸毒開車", "吸毒騎車", "安非他命", "愷他命", "海洛因", "依托咪酯", "喪屍菸彈", "毒品陽性", "吸食毒品");
   let noLicense = jingzhuMentioned || diaoxiaoMatch !== null || diaokouMatch !== null || has("無照", "沒駕照", "無駕照", "未領有駕照", "未領駕照", "未考領駕照", "駕照註銷", "註銷駕照");
   const ownerContinue = has("使繼續行駛", "使其繼續", "讓他繼續開", "繼續行駛");
   let plateKind = null;
@@ -1905,6 +1979,7 @@ var TABLE_NOTES = [
   "毒駕沒入（含租賃車毒駕／毒駕拒測，照一般毒駕處理）：351駕駛單與359車主單兩張說明欄都附加說明沒入（359為第35條第9項35900029車主沒入單），俾利車主知悉。",
   "次數以十年內計算；第3次以上代碼表罰鍰欄為加罰金額，總額依前次罰鍰加計。",
   "拒測依第35條第4項（第1次：拒酒測 35402031 罰鍰 180,000／拒毒品檢測 35402037 罰鍰 270,000，吊銷駕照、扣車）、第5項十年內第2次（35500013／35500025）、第3次以上（35500019／35500031）分級；車主扣牌 35900026，毒駕拒測（含租賃車）車輛沒入 35900029 並附加說明，351與359兩張都附加。",
+  "語音／打字拒測判定放寬：毒品駕駛拒測、吸毒駕駛拒絕檢測、藥駕拒測、拒絕毒品快篩、毒品初篩拒測、初篩拒測、不驗尿、不配合毒品檢測、毒駕不配合等，毒／藥／快篩／初篩／唾液／驗尿與拒絕／不配合任意順序都判定毒駕拒測；語音同音誤辨獨假劇冊、毒假劇測、獨駕拒測、獨品初篩拒測之類，也判定毒駕拒測；「獨假」單獨說也理解成毒駕。酒駕拒測同理（拒絕酒精檢測、不配合酒測、拒絕吹氣、不吹、酒駕不配合）。只說拒測未分酒毒，先列候選代碼選一；拒絕停車、不配合盤查不算拒測。判定結果會亮在上方快選，請再確認一次。",
   "第二大項目不另設毒酒駕註銷選項：語音／打字說逕註、酒駕逕註、藥駕逕註歸駕照吊銷，並提示確認是否為毒、酒駕駕照吊銷／駕照吊扣期間，在子項目勾選；未勾選不加開213。拒測本身依第35條拒測舉發，拒測註銷不要誤判逕註。",
   "牌照異常子項目依四欄判定：行駛/停車、牌照(A)狀態、A/B是否相符（請比對車型、車色、引擎號碼等等）、車體(B)狀態。偽造他人車牌沒入車輛（1210307／變造 1210308）；偽造自己車牌第1次扣車扣牌不沒入（1210304），十年內第2次沒入（1210312）。",
   "A/B相符時牌照與車體屬同一車：車體(B)依牌照(A)自動帶入並鎖定無法修改（掛吊/註銷號牌→吊/註/繳銷、報停；掛正常號牌→車籍正常），只開一張、不另加開車體單；例外：報廢相符開1210903沒入、遺失竊相符開第14條1420101，都請詳查號牌來源。偽造／變造／無掛牌A/B自動鎖定不相符，車體(B)可選、異常再加開。A/B不相符時原車體已註銷（AB車）要加開使用註銷車輛仍行駛（1210813，罰鍰 36,000、扣車），計入共開張數；舉發時分別註明牌號來源、車身／引擎號碼查核結果。",
@@ -2123,8 +2198,9 @@ function togglePhrase(chip){
   finalText=inputEl.value.trim();render();return;
  }
  if(chip.group==="dui"){
-  var alcRefuseRe=/拒絕酒測|拒酒測|酒駕拒測|拒測酒駕|不配合酒測|拒絕吹氣|不吹/g;
-  var drugRefuseRe=/拒絕毒品快篩|拒絕毒品|拒絕快篩|拒絕唾液|拒絕毒測|拒絕藥測|毒駕拒測|藥駕拒測|不配合毒品|不配合快篩|拒絕採尿/g;
+  var alcRefuseRe=/拒絕酒精檢測|拒絕接受酒測|不接受酒測|不配合酒精檢測|拒絕酒測|拒酒測|酒駕拒絕檢測|酒駕拒測|拒測酒駕|不配合酒測|拒絕酒精|拒絕吹氣|酒駕不配合|酒精駕駛拒測|喝酒駕駛拒測|酒後駕駛拒測|不吹氣|拒吹|不吹/g;
+  var drugRefuseRe=/[毒獨讀賭][駕假架][拒劇具巨距][測冊策側廁]|(?:[毒獨讀賭]品)?初篩拒測|初篩拒絕|初篩不配合|拒絕(?:接受)?(?:[毒獨讀賭]品)?初篩|不配合(?:[毒獨讀賭]品)?初篩|拒絕接受毒品檢測|不接受毒品檢測|不配合毒品檢測|拒絕毒品快篩|拒絕毒品檢測|毒品駕駛拒絕檢測|吸毒駕駛拒絕檢測|毒品駕駛拒測|吸毒駕駛拒測|拒絕毒品|拒絕快篩|拒絕唾液檢測|拒絕唾液|拒絕毒測|拒絕藥測|毒駕拒絕檢測|藥駕拒絕檢測|毒駕拒測|藥駕拒測|不配合毒品|不配合快篩|不配合唾液|不配合驗尿|拒絕採尿|拒絕驗尿|不驗尿|拒驗尿|毒駕不配合|藥駕不配合|不做快篩|不做初篩/g;
+  var refuseCueRe=/拒測|劇冊|劇測|拒絕配合|拒絕接受|拒絕|不配合|不接受|不願意|不願|不肯|不驗|拒驗|不吹/g;
   var duiWasOn=chipOn(chip);
   var t0=inputEl.value.trim();
   if(chip.refuse&&!duiWasOn){
@@ -2136,16 +2212,24 @@ function togglePhrase(chip){
    delete overrides.hasPassenger;delete overrides.hasOwner;delete overrides.noPassenger;
    t0=stripPassengerPhrases(t0);
   }
+  // 放寬說法（毒駕，拒測／不驗尿…）取消時若固定詞組沒清乾淨、判定還亮著，
+  // 再清掉拒絕詞，確保按鈕按得掉；複合另一邊的拒測已清乾淨時不動它。
+  var stripRefuseFallback=function(text,key){
+   var cleaned=tidy(text);
+   var s=buildScenario(cleaned,overrides);
+   if(key==="drug"?s.refuseDrug:s.refuseAlcohol)cleaned=tidy(cleaned.replace(refuseCueRe,""));
+   return cleaned;
+  };
   if(chip.refuse==="alcohol"){
-   inputEl.value=chipOn(chip)?tidy(t0.replace(alcRefuseRe,"")):(t0?t0+"，"+phrase:phrase);
+   inputEl.value=chipOn(chip)?stripRefuseFallback(t0.replace(alcRefuseRe,""),"alcohol"):(t0?t0+"，"+phrase:phrase);
   }else if(chip.refuse==="drug"){
-   inputEl.value=chipOn(chip)?tidy(t0.replace(drugRefuseRe,"")):(t0?t0+"，"+phrase:phrase);
+   inputEl.value=chipOn(chip)?stripRefuseFallback(t0.replace(drugRefuseRe,""),"drug"):(t0?t0+"，"+phrase:phrase);
   }else if(chip.fact==="alcohol"){
    if(chipOn(chip))inputEl.value=tidy(t0.replace(/酒駕/g,"").replace(/，?酒測[0-9]\.\d{1,3}/g,""));
-   else{var ca=tidy(t0.replace(alcRefuseRe,"").replace(/拒測|不驗|拒驗/g,""));inputEl.value=ca.indexOf("酒駕")>=0?ca:(ca?ca+"，酒駕":"酒駕");}
+   else{var ca=tidy(t0.replace(alcRefuseRe,""));var caScenario=buildScenario(ca,overrides);if(caScenario.refuseAlcohol||caScenario.refuseUnknown)ca=tidy(ca.replace(refuseCueRe,""));inputEl.value=ca.indexOf("酒駕")>=0?ca:(ca?ca+"，酒駕":"酒駕");}
   }else if(chip.fact==="drug"){
-   if(chipOn(chip))inputEl.value=tidy(t0.replace(/毒駕快篩陽性|毒駕/g,""));
-   else{var cd=tidy(t0.replace(drugRefuseRe,""));inputEl.value=cd.indexOf("毒駕")>=0?cd:(cd?cd+"，"+phrase:phrase);}
+   if(chipOn(chip))inputEl.value=tidy(t0.replace(/毒駕快篩陽性|獨假快篩陽性|毒駕|獨假/g,""));
+   else{var cd=tidy(t0.replace(drugRefuseRe,""));var cdScenario=buildScenario(cd,overrides);if(cdScenario.refuseDrug||cdScenario.refuseUnknown)cd=tidy(cd.replace(refuseCueRe,""));inputEl.value=cd.indexOf("毒駕")>=0?cd:(cd?cd+"，"+phrase:phrase);}
   }
   finalText=inputEl.value.trim();render();
   // 按下大項目開啟酒駕／毒駕／拒測時跳一次提醒；取消選取不跳
@@ -2606,7 +2690,7 @@ function stripParkingSelections(){
  // 牌照吊銷／註銷等第12條說法保留。
  var t=inputEl.value;
  var cleaned=tidy(t
-  .replace(/酒駕拒測|毒駕拒測|藥駕拒測|拒絕酒測|拒酒測|拒絕毒品快篩|拒絕毒品檢測|拒絕毒品|拒絕快篩|拒絕唾液|酒駕快篩陽性|毒駕快篩陽性|快篩陽性|酒駕|毒駕|藥駕|拒測|不吹/g,"")
+  .replace(/[毒獨讀賭][駕假架][拒劇具巨距][測冊策側廁]|(?:[毒獨讀賭]品)?初篩拒測|初篩拒絕|初篩不配合|拒絕(?:接受)?(?:[毒獨讀賭]品)?初篩|不配合(?:[毒獨讀賭]品)?初篩|酒駕拒測|毒駕拒測|藥駕拒測|拒絕酒精檢測|不配合酒測|拒絕吹氣|拒絕酒測|拒酒測|不配合毒品檢測|拒絕毒品快篩|拒絕毒品檢測|拒絕毒品|拒絕快篩|拒絕唾液|拒絕驗尿|不驗尿|毒品駕駛|吸毒駕駛|藥品駕駛|酒精駕駛|喝酒駕駛|酒駕快篩陽性|毒駕快篩陽性|獨假快篩陽性|快篩陽性|初篩陽性|酒駕|毒駕|獨假|藥駕|拒測|劇冊|劇測|不吹/g,"")
   .replace(/，?酒測值?[0-9]\.\d{1,3}/g,"")
   .replace(/租賃車|租來的車|租的車|租賃業者|租車/g,"")
   .replace(/所有人同車（明知）|所有人同車|所有人在車上|車主在車上|車主同車|同車乘客|有乘客|無乘客|沒有乘客/g,"")
@@ -2700,7 +2784,7 @@ concInputEl.addEventListener("blur",function(){
 document.getElementById("concClear").addEventListener("click",function(){concInputEl.value="";setConcentrationText("");});
 
 // --- 語音：連續辨識 + 即時逐字稿 + 多候選挑最命中關鍵詞者 ---
-var KEYWORDS=["酒駕","毒駕","藥駕","無照","車牌異常","牌照","酒測","快篩","陽性","拒測","拒絕酒測","拒絕快篩","酒駕拒測","毒駕拒測","不吹","不驗","註銷","逕註","吊銷","吊銷仍駕駛","吊銷期間","吊扣","吊扣期間","第35條吊銷期間","第35條吊扣期間","三十五條","假牌","偽造他人","偽造自己","AB車","借屍還魂","原車體註銷","沒入","車駕不同人","車駕同人","自己車","車主本人","借車","別人的車","機車","汽車","第一次","第二次","第三次","累犯","二犯","三犯","借予","繼續行駛","行駛","停車","變造","無掛牌","試車牌","拼裝車","失竊車輛","贓車","報廢","遺失竊","不相符","相符","車籍正常","未領牌","車體註銷","使用註銷車輛仍行駛","租賃車","租車","同車乘客","乘客","所有人同車","車主在車上","明知","無乘客"];
+var KEYWORDS=["酒駕","毒駕","藥駕","無照","車牌異常","牌照","酒測","酒精","快篩","初篩","唾液","驗尿","毒品","陽性","拒測","拒絕酒測","拒絕酒精檢測","不配合酒測","拒絕吹氣","拒絕快篩","拒絕初篩","初篩拒測","毒品初篩拒測","拒絕毒品檢測","不配合毒品","不驗尿","酒駕拒測","毒駕拒測","不吹","不驗","註銷","逕註","吊銷","吊銷仍駕駛","吊銷期間","吊扣","吊扣期間","第35條吊銷期間","第35條吊扣期間","三十五條","假牌","偽造他人","偽造自己","AB車","借屍還魂","原車體註銷","沒入","車駕不同人","車駕同人","自己車","車主本人","借車","別人的車","機車","汽車","第一次","第二次","第三次","累犯","二犯","三犯","借予","繼續行駛","行駛","停車","變造","無掛牌","試車牌","拼裝車","失竊車輛","贓車","報廢","遺失竊","不相符","相符","車籍正常","未領牌","車體註銷","使用註銷車輛仍行駛","租賃車","租車","同車乘客","乘客","所有人同車","車主在車上","明知","無乘客"];
 function keywordScore(t){var text=normalizeSpeech(t);var s=0;KEYWORDS.forEach(function(w){if(text.indexOf(w)>=0)s++;});if(/\d/.test(text))s++;return s;}
 function bestTranscript(result){var best=result[0]?result[0].transcript:"";var bs=keywordScore(best);for(var i=1;i<result.length;i++){var alt=result[i]?result[i].transcript:"";var sc=keywordScore(alt);if(sc>bs){best=alt;bs=sc;}}return best;}
 var voiceBtn=document.getElementById("voiceBtn"),voiceLabel=document.getElementById("voiceLabel"),voiceStatus=document.getElementById("voiceStatus"),interimEl=document.getElementById("interim"),voiceErrorEl=document.getElementById("voiceError");
