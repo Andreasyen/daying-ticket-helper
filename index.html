@@ -2414,7 +2414,7 @@ function showAssembledReminder(){
  remindOkEl.focus();
 }
 function showDeathReminder(btn){
- remindMsgEl.textContent="若為死亡註銷請在說明欄點選：駕駛人即實際使用人";
+ remindMsgEl.textContent="若為死亡註銷、主體不存在請在說明欄點選：駕駛人即實際使用人";
  remindExtraEl.hidden=true;
  deathExtraEl.hidden=false;
  remindCardEl.classList.remove("assembled");
@@ -3041,7 +3041,7 @@ function ticketHtml(ticket,index){
     html+="</span>";
    });
    if(shown[0].fact)html+='<span class="fact">'+esc(String(shown[0].fact).trim())+"</span>";
-   if(code==="1210408")html+='<button type="button" class="codeRemind" data-death-remind aria-haspopup="dialog">若為死亡註銷請在說明欄點選：駕駛人即實際使用人 <span class="codeRemindHint">（點開看示意圖）</span></button>';
+   if(code==="1210408")html+='<button type="button" class="codeRemind" data-death-remind aria-haspopup="dialog">若為死亡註銷、主體不存在請在說明欄點選：駕駛人即實際使用人 <span class="codeRemindHint">（點開看示意圖）</span></button>';
   }else html+='<span class="fine" style="color:var(--dim)">代碼表無此列</span>';
   html+="</div>";
  });
